@@ -1,43 +1,64 @@
 import os
+from typing import List
 
 from pydantic import BaseModel
 
 
 class Settings(BaseModel):
-    """应用配置类"""
+    APP_NAME: str = "RSOD Detection Platform"
+    APP_VERSION: str = "1.0.0"
+    DEBUG: bool = True
 
-    app_name: str = os.getenv("APP_NAME", "RSOD Detection Platform")
-    app_version: str = os.getenv("APP_VERSION", "1.0.0")
-    debug: bool = os.getenv("DEBUG", "true").lower() in ("true", "1", "yes")
+    HOST: str = "0.0.0.0"
+    PORT: int = 8000
 
-    db_host: str = os.getenv("DB_HOST", "localhost")
-    db_port: int = int(os.getenv("DB_PORT", "5432"))
-    db_user: str = os.getenv("DB_USER", "rsod_user")
-    db_password: str = os.getenv("DB_PASSWORD", "rsod_password")
-    db_name: str = os.getenv("DB_NAME", "rsod_db")
+    STATIC_DIR: str = "static"
+    UPLOAD_DIR: str = "static/uploads"
+    RESULT_DIR: str = "static/results"
 
-    redis_host: str = os.getenv("REDIS_HOST", "localhost")
-    redis_port: int = int(os.getenv("REDIS_PORT", "6379"))
-    redis_password: str = os.getenv("REDIS_PASSWORD", "")
+    YOLO_MODEL_PATH: str = "yolo11n.pt"
+    CONFIDENCE_THRESHOLD: float = 0.5
+    IOU_THRESHOLD: float = 0.45
 
-    minio_endpoint: str = os.getenv("MINIO_ENDPOINT", "localhost:9000")
-    minio_access_key: str = os.getenv("MINIO_ACCESS_KEY", "minioadmin")
-    minio_secret_key: str = os.getenv("MINIO_SECRET_KEY", "minioadmin")
-    minio_bucket: str = os.getenv("MINIO_BUCKET", "rsod-bucket")
-    minio_secure: bool = os.getenv("MINIO_SECURE", "false").lower() in (
-        "true",
-        "1",
-        "yes",
-    )
-
-    yolo_model_path: str = os.getenv("YOLO_MODEL_PATH", "models/yolo11n.pt")
-    confidence_threshold: float = float(os.getenv("CONFIDENCE_THRESHOLD", "0.5"))
-    iou_threshold: float = float(os.getenv("IOU_THRESHOLD", "0.45"))
-
-    upload_dir: str = os.getenv("UPLOAD_DIR", "uploads")
-    result_dir: str = os.getenv("RESULT_DIR", "results")
-
-    cors_origins: list = ["*"]
+    CORS_ORIGINS: List[str] = [
+        "http://localhost:5173",
+        "http://localhost:3000",
+        "http://127.0.0.1:5173",
+    ]
 
 
-settings = Settings()
+def get_settings() -> Settings:
+    settings = Settings()
+    env_file = os.path.join(os.path.dirname(os.path.dirname(__file__)), ".env")
+    if os.path.exists(env_file):
+        with open(env_file, encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                key, value = line.split("=", 1)
+                key = key.strip()
+                value = value.strip()
+                if hasattr(settings, key):
+                    field_type = type(getattr(settings, key))
+                    try:
+                        if field_type is bool:
+                            setattr(
+                                settings,
+                                key,
+                                value.lower() in ("true", "1", "yes"),
+                            )
+                        elif field_type is int:
+                            setattr(settings, key, int(value))
+                        elif field_type is float:
+                            setattr(settings, key, float(value))
+                        elif field_type is list:
+                            setattr(settings, key, [v.strip() for v in value.split(",")])
+                        else:
+                            setattr(settings, key, value)
+                    except ValueError:
+                        pass
+    return settings
+
+
+settings = get_settings()

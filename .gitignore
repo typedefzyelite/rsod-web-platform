@@ -19,6 +19,8 @@ storage/
 
 # 模型文件
 models/*.pt
+*.pt
+backend/test_*.jpg
 
 # IDE配置
 .vscode/
@@ -28,3 +30,7 @@ models/*.pt
 
 # 日志文件
 *.log
+
+# Node.js
+node_modules/
+frontend/dist/

@@ -2,41 +2,37 @@
 
 遥感目标智能检测平台
 
-## Day 1 环境搭建
-
-### 前置要求
-
-- Git
-- Docker Desktop
-- Python 3.10+
+## Day 2 单图检测 + 前端模板
 
 ### 快速启动
 
+**后端（端口 8000）**
+
 ```bash
-# 1. 启动基础设施（PostgreSQL / Redis / MinIO）
-docker compose up -d
-
-# 2. 后端虚拟环境与依赖
 cd backend
-python -m venv .venv
 # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-
-# 3. 启动 API 服务
 uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-### 服务地址
+**前端（端口 5173）**
 
-| 服务 | 地址 |
-|------|------|
-| API 文档 | http://localhost:8000/docs |
-| 健康检查 | http://localhost:8000/health |
-| MinIO 控制台 | http://localhost:9001（minioadmin / minioadmin） |
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-### MinIO 存储桶
+浏览器访问 http://localhost:5173 ，登录后进入「智能检测」上传图片即可调用 YOLO11 推理。
 
-在 MinIO 控制台创建名为 `rsod-bucket` 的存储桶。
+### 主要 API
+
+| 接口 | 方法 | 说明 |
+|------|------|------|
+| `/api/detection/single` | POST | 单图检测（multipart: file, model_name） |
+| `/api/detection/history` | GET | 检测历史 |
+| `/api/detection/detail/{id}` | GET | 检测详情 |
+| `/api/targets/list` | GET | 目标类别列表 |
+| `/health` | GET | 健康检查 |
 
 ### 项目结构
 
@@ -45,19 +41,21 @@ rsod-web-platform/
 ├── docker-compose.yml
 ├── backend/
 │   ├── app/
-│   │   ├── api/
-│   │   ├── models/
-│   │   ├── services/
-│   │   ├── utils/
-│   │   └── config.py
-│   ├── models/
-│   ├── data/
-│   ├── main.py
-│   ├── requirements.txt
-│   ├── .env
-│   └── .env.example
-└── storage/
-    ├── postgres/
-    ├── redis/
-    └── minio/
+│   │   ├── api/          # detection, targets
+│   │   ├── models/       # Pydantic schemas
+│   │   ├── services/     # YOLO detection_service
+│   │   └── utils/
+│   ├── static/
+│   │   ├── uploads/
+│   │   └── results/
+│   └── main.py
+└── frontend/             # Vue3 + Element Plus + Vite
+    └── src/
+        ├── views/        # 5 个业务页面
+        ├── api/
+        └── router/
 ```
+
+## Day 1 环境搭建
+
+详见 `docker-compose.yml` 与 `backend/.env.example`（PostgreSQL / Redis / MinIO）。
