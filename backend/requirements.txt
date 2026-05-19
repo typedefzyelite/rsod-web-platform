@@ -1,0 +1,25 @@
+# FastAPI
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# Database
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.0
+
+# Redis
+redis>=5.0.0
+
+# MinIO
+minio>=7.2.0
+
+# YOLO and image processing
+ultralytics>=8.0.0
+opencv-python>=4.8.0
+pillow>=10.0.0
+
+# Utilities
+python-dotenv>=1.0.0
+numpy>=1.23.0,<2.0.0
