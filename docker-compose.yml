@@ -1,0 +1,137 @@
+name: land-use-classification
+
+services:
+  backend:
+    image: ${BACKEND_IMAGE:-ghcr.io/typedefzyelite/rsod-web-platform-backend:latest}
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        DOCKER_REGISTRY: ${DOCKER_REGISTRY:-docker.io}
+    container_name: land-backend
+    restart: unless-stopped
+    environment:
+      APP_ENV: production
+      DEBUG: "false"
+      BACKEND_HOST: 0.0.0.0
+      BACKEND_PORT: 8000
+      DATABASE_URL: sqlite:////workspace/runtime/landuse_app.db
+      STATIC_DIR: backend/static
+      UPLOAD_DIR: backend/static/uploads
+      RESULT_DIR: backend/static/results
+      STORAGE_BACKEND: local
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-me-in-production-land-use-platform}
+      JWT_SECRET_FILE: /workspace/runtime/jwt_secret
+      CORS_ORIGINS: '["http://localhost:5173","http://127.0.0.1:5173"]'
+      SEGFORMER_MODEL_PATH: ${SEGFORMER_MODEL_PATH:-backend/models/segformer/finetuned/segformer-b1_openearthmap_20260729_095812/best_model}
+      SEGFORMER_METADATA_DIR: ${SEGFORMER_METADATA_DIR:-backend/models/segformer/finetuned/segformer-b1_openearthmap_20260729_095812/metadata}
+      SEGFORMER_EXPERIMENT_RECORD_PATH: ${SEGFORMER_EXPERIMENT_RECORD_PATH:-backend/models/segformer/finetuned/segformer-b1_openearthmap_20260729_095812/experiment_record.json}
+      # Docker Desktop for macOS does not expose CUDA or Apple MPS to Linux containers.
+      SEGFORMER_DEVICE: cpu
+      SEGFORMER_IMAGE_SIZE: 512
+      SEGFORMER_USE_TRANSFORMERS: "true"
+      SEGFORMER_TTA: "false"
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - ./backend/models:/workspace/backend/models:ro
+      - backend-static:/workspace/backend/static
+      - backend-platform-data:/workspace/backend/data/platform
+      - backend-runtime:/workspace/runtime
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"
+      interval: 10s
+      timeout: 8s
+      retries: 12
+      start_period: 30s
+
+  frontend:
+    image: ${FRONTEND_IMAGE:-ghcr.io/typedefzyelite/rsod-web-platform-frontend:latest}
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        DOCKER_REGISTRY: ${DOCKER_REGISTRY:-docker.io}
+        VITE_API_BASE_URL: /api
+    container_name: land-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/ >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Optional platform services. They are multi-architecture and work on
+  # Intel Macs and Apple Silicon. Start them with: --profile platform
+  postgres:
+    image: postgres:15
+    container_name: land-postgres
+    profiles: ["platform"]
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-land_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-land_password}
+      POSTGRES_DB: ${DB_NAME:-land_db}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - ./storage/postgres/init:/docker-entrypoint-initdb.d:ro
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-land_user} -d ${DB_NAME:-land_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7
+    container_name: land-redis
+    profiles: ["platform"]
+    restart: unless-stopped
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    container_name: land-minio
+    profiles: ["platform"]
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:-minioadmin}
+    ports:
+      - "${MINIO_API_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:9000/minio/health/live"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  backend-static:
+  backend-platform-data:
+  backend-runtime:
+  postgres-data:
+  redis-data:
+  minio-data:

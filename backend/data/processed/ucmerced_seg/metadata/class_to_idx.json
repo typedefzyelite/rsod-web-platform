@@ -1,0 +1,23 @@
+{
+  "agricultural": 0,
+  "airplane": 1,
+  "baseball_diamond": 2,
+  "beach": 3,
+  "buildings": 4,
+  "chaparral": 5,
+  "dense_residential": 6,
+  "forest": 7,
+  "freeway": 8,
+  "golf_course": 9,
+  "harbor": 10,
+  "intersection": 11,
+  "medium_residential": 12,
+  "mobile_home_park": 13,
+  "overpass": 14,
+  "parking_lot": 15,
+  "river": 16,
+  "runway": 17,
+  "sparse_residential": 18,
+  "storage_tanks": 19,
+  "tennis_court": 20
+}

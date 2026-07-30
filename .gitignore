@@ -1,0 +1,185 @@
+# ==================================
+# OS / Temporary files
+# ==================================
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# ==================================
+# Python backend
+# ==================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Python caches / test / lint
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+.hypothesis/
+.cache
+
+# Virtual environments / env files
+.env
+.env.*
+!.env.example
+.venv/
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Logs / runtime files
+*.log
+logs/
+*.pid
+*.out
+*.err
+landuse_app.db
+*.sqlite
+*.sqlite3
+detection_verify_response.json
+register_verify_response.json
+login_verify_response.json
+
+# ==================================
+# Frontend / Node / Vite
+# ==================================
+node_modules/
+frontend/node_modules/
+dist/
+dist-ssr/
+frontend/dist/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.local
+.npmrc
+
+# ==================================
+# AI models and large binary files
+# Do NOT upload model weights to GitHub
+# ==================================
+*.pt
+*.pth
+*.onnx
+*.engine
+*.trt
+*.weights
+*.ckpt
+*.bin
+*.safetensors
+backend/models/segformer/finetuned/*.zip
+
+# Evaluation images are generated from dataset samples. Keep metrics in Git,
+# publish selected images separately only after confirming dataset licensing.
+backend/models/segformer/finetuned/*/evaluation_*/visuals/
+
+# Keep directory structure if needed
+!backend/models/.gitkeep
+
+# ==================================
+# Datasets and generated data
+# Do NOT upload raw/processed datasets
+# ==================================
+backend/data/raw/*
+!backend/data/raw/.gitkeep
+!backend/data/raw/README.md
+
+backend/data/staging/**
+
+backend/data/processed/ucmerced_seg/train/**
+backend/data/processed/ucmerced_seg/val/**
+backend/data/processed/ucmerced_seg/test/**
+
+!backend/data/processed/.gitkeep
+!backend/data/processed/ucmerced_seg/.gitkeep
+!backend/data/processed/ucmerced_seg/metadata/
+!backend/data/processed/ucmerced_seg/metadata/**
+
+# Generic dataset folders (repo root only; do not match backend/data/)
+/data/
+/dataset/
+/datasets/
+
+# ==================================
+# Runtime generated static files
+# Do NOT upload uploads/results/heatmaps
+# ==================================
+backend/static/uploads/*
+backend/static/results/*
+backend/static/heatmaps/*
+backend/static/exports/*
+static/uploads/*
+
+!backend/static/uploads/.gitkeep
+!backend/static/results/.gitkeep
+!backend/static/heatmaps/.gitkeep
+!backend/static/exports/.gitkeep
+!static/uploads/.gitkeep
+
+# ==================================
+# Local service storage / persistent volumes
+# Do NOT upload database, object storage, cache data
+# ==================================
+backend/landuse_app.db
+storage/minio/data/
+storage/postgres/data/
+storage/redis/data/
+
+# ==================================
+# Python tools / notebooks
+# ==================================
+.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# ==================================
+# IDE / Editor
+# ==================================
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.iml
+*.iws
+*.ipr
+.sublime-*
+
+# ==================================
+# Misc
+# ==================================
+tempCodeRunnerFile.py
+项目完整包_不含数据集_*/
+项目完整包_不含数据集_*.zip
+OpenEarthMap_训练发布成果_*/

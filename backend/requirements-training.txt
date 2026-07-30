@@ -1,0 +1,9 @@
+# Install a CUDA-enabled PyTorch build from https://pytorch.org first when the
+# default pip index does not match your NVIDIA driver/CUDA runtime.
+torch>=2.2.0
+torchvision>=0.17.0
+transformers>=4.40.0
+safetensors>=0.4.0
+huggingface-hub>=0.22.0
+numpy==1.26.4
+pillow>=10.0.0

@@ -1,0 +1,11 @@
+dataset_name: ucmerced_landuse_seg
+root_dir: data/processed/ucmerced_seg
+train_images: data/processed/ucmerced_seg/train/images
+train_masks: data/processed/ucmerced_seg/train/masks
+val_images: data/processed/ucmerced_seg/val/images
+val_masks: data/processed/ucmerced_seg/val/masks
+test_images: data/processed/ucmerced_seg/test/images
+test_masks: data/processed/ucmerced_seg/test/masks
+num_classes: 21
+metadata_dir: data/processed/ucmerced_seg/metadata
+split_csv: data/processed/ucmerced_seg/metadata/split.csv

@@ -1,0 +1,40 @@
+{
+  "dataset_name": "ucmerced_landuse_seg",
+  "version": "v1.0.0",
+  "generated_at": "2026-05-22T03:03:57.813237+00:00",
+  "split_seed": 42,
+  "total_samples": 2100,
+  "train_count": 1470,
+  "val_count": 315,
+  "test_count": 315,
+  "num_classes": 21,
+  "image_size": [
+    256,
+    256
+  ],
+  "mask_format": "png_uint8_single_channel",
+  "per_class_samples": {
+    "agricultural": 100,
+    "airplane": 100,
+    "baseball_diamond": 100,
+    "beach": 100,
+    "buildings": 100,
+    "chaparral": 100,
+    "dense_residential": 100,
+    "forest": 100,
+    "freeway": 100,
+    "golf_course": 100,
+    "harbor": 100,
+    "intersection": 100,
+    "medium_residential": 100,
+    "mobile_home_park": 100,
+    "overpass": 100,
+    "parking_lot": 100,
+    "river": 100,
+    "runway": 100,
+    "sparse_residential": 100,
+    "storage_tanks": 100,
+    "tennis_court": 100
+  },
+  "note": "UCMerced pseudo masks for scene-level labels; replace with real masks when available."
+}

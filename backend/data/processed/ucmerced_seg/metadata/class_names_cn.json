@@ -1,0 +1,23 @@
+{
+  "agricultural": "耕地/农业用地",
+  "airplane": "飞机",
+  "baseball_diamond": "棒球场",
+  "beach": "海滩",
+  "buildings": "建筑物",
+  "chaparral": "灌木林地",
+  "dense_residential": "密集住宅区",
+  "forest": "林地",
+  "freeway": "高速公路",
+  "golf_course": "高尔夫球场",
+  "harbor": "港口",
+  "intersection": "十字路口",
+  "medium_residential": "中等密度住宅",
+  "mobile_home_park": "活动房屋区",
+  "overpass": "立交桥",
+  "parking_lot": "停车场",
+  "river": "河流",
+  "runway": "跑道",
+  "sparse_residential": "稀疏住宅区",
+  "storage_tanks": "储罐",
+  "tennis_court": "网球场"
+}

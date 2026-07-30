@@ -1,0 +1,11 @@
+{
+  "background": "其他/未标注",
+  "bareland": "裸地",
+  "rangeland": "草地/低矮植被",
+  "developed_space": "人工地表",
+  "road": "道路",
+  "tree": "乔木/林地",
+  "water": "水域",
+  "agriculture": "农业用地",
+  "building": "建筑物"
+}

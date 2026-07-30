@@ -1,0 +1,11 @@
+{
+  "background": "#111827",
+  "bareland": "#D2B48C",
+  "rangeland": "#7CFC00",
+  "developed_space": "#A855F7",
+  "road": "#6B7280",
+  "tree": "#166534",
+  "water": "#2563EB",
+  "agriculture": "#EAB308",
+  "building": "#DC2626"
+}

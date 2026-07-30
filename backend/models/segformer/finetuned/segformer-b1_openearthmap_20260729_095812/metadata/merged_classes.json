@@ -1,0 +1,82 @@
+[
+  {
+    "id": 0,
+    "name": "other_bareland",
+    "name_cn": "其他与裸地",
+    "color": "#D2B48C",
+    "members": [
+      "background",
+      "unknown",
+      "bareland"
+    ]
+  },
+  {
+    "id": 1,
+    "name": "built_up",
+    "name_cn": "人工建成区",
+    "color": "#8B5E3C",
+    "members": [
+      "building",
+      "buildings",
+      "developed_space",
+      "dense_residential",
+      "medium_residential",
+      "sparse_residential",
+      "mobile_home_park",
+      "storage_tanks",
+      "parking_lot"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "transportation",
+    "name_cn": "交通路网",
+    "color": "#6B7280",
+    "members": [
+      "road",
+      "freeway",
+      "overpass",
+      "intersection",
+      "runway",
+      "airplane"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "agriculture",
+    "name_cn": "农业与耕地",
+    "color": "#EAB308",
+    "members": [
+      "agriculture",
+      "agricultural",
+      "agriculture_land",
+      "golf_course",
+      "baseball_diamond",
+      "tennis_court"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "vegetation",
+    "name_cn": "自然植被",
+    "color": "#228B22",
+    "members": [
+      "tree",
+      "rangeland",
+      "forest",
+      "chaparral"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "water_and_tidal_flat",
+    "name_cn": "水域与滩涂",
+    "color": "#3B82F6",
+    "members": [
+      "water",
+      "river",
+      "harbor",
+      "beach"
+    ]
+  }
+]

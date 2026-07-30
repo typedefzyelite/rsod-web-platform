@@ -1,0 +1,23 @@
+{
+  "agricultural": "#d2b48c",
+  "airplane": "#ff6347",
+  "baseball_diamond": "#deb887",
+  "beach": "#f4a460",
+  "buildings": "#8b4513",
+  "chaparral": "#6b8e23",
+  "dense_residential": "#cd5c5c",
+  "forest": "#228b22",
+  "freeway": "#708090",
+  "golf_course": "#32cd32",
+  "harbor": "#1e90ff",
+  "intersection": "#ffa500",
+  "medium_residential": "#db7093",
+  "mobile_home_park": "#bc8f8f",
+  "overpass": "#a0522d",
+  "parking_lot": "#696969",
+  "river": "#4169e1",
+  "runway": "#2f4f4f",
+  "sparse_residential": "#e9967a",
+  "storage_tanks": "#b8860b",
+  "tennis_court": "#9acd32"
+}

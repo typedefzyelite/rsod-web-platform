@@ -1,0 +1,11 @@
+{
+  "background": 0,
+  "bareland": 1,
+  "rangeland": 2,
+  "developed_space": 3,
+  "road": 4,
+  "tree": 5,
+  "water": 6,
+  "agriculture": 7,
+  "building": 8
+}
